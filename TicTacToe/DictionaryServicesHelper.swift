@@ -1,5 +1,6 @@
 import Foundation
 import CoreServices
+import os
 
 /// Helper class for accessing Apple's Dictionary Services API.
 ///
@@ -49,6 +50,7 @@ class DictionaryServicesHelper {
             word as CFString,
             CFRangeMake(0, CFStringGetLength(word as CFString))
         ) else {
+            Logger(subsystem: "com.gomp.dictionary", category: "lookup").debug("DictionaryServices: no entry found for word '\(word)'")
             return nil
         }
         
@@ -112,8 +114,9 @@ class DictionaryServicesHelper {
                 }
             }
         }
+        Logger(subsystem: "com.gomp.dictionary", category: "lookup").debug("DictionaryServices: could not parse definition for word '\(word)'")
         #endif
-        
+
         // Return nil if not on macOS or definition not found
         return nil
     }
